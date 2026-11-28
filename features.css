@@ -1,0 +1,315 @@
+/* ==========================================================
+   Mrs. Pac's Pizza Barn - JavaScript Feature Styles
+   Assignment 3: Enhancing Your Website with JavaScript
+
+   This file is loaded AFTER style.css, so style.css stays
+   exactly the same as Assignment 2. Everything here styles
+   the classes that script.js adds and removes.
+
+   Table of contents
+   1. Small additions to the base styles
+   2. JavaScript features (buttons, open sign, form messages)
+   3. Arcade Night Mode (dark theme)
+   4. Small and medium screens (mobile menu)
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. Small additions to the base styles
+   ---------------------------------------------------------- */
+
+/* Smooth fade when switching between Day and Night Mode */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Form fields use the page text color (matters in Night Mode) */
+input,
+textarea {
+    color: inherit;
+}
+
+
+/* ----------------------------------------------------------
+   2. JavaScript features
+   Styles for the classes that script.js adds and removes.
+   ---------------------------------------------------------- */
+
+/* Header buttons: "Night Mode" and the mobile "Menu" button.
+   Dark red with a yellow outline so they stand out on the
+   red header without looking like the nav links. */
+#theme-toggle,
+#menu-toggle {
+    padding: 7px 16px;
+    font-size: 0.95rem;
+    background-color: var(--red-dark);
+    box-shadow: inset 0 0 0 2px var(--yellow);
+    white-space: nowrap;
+}
+
+#theme-toggle:hover,
+#menu-toggle:hover {
+    background-color: var(--yellow);
+    color: var(--red-dark);
+}
+
+/* The Menu button is hidden on big screens (see section 12) */
+#menu-toggle {
+    display: none;
+}
+
+/* Live "Open now / Closed" sign on the Home page.
+   JavaScript adds either the "open" or "closed" class. */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+}
+
+.status.open {
+    background-color: #e3f6e7;
+    color: #1e7b34;
+}
+
+.status.closed {
+    background-color: #fde8e8;
+    color: var(--red-dark);
+}
+
+/* Colored dot in front of the sign */
+.status::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* The dot pulses while the restaurant is open */
+.status.open::before {
+    animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(30, 123, 52, 0.5); }
+    50%      { box-shadow: 0 0 0 6px rgba(30, 123, 52, 0); }
+}
+
+/* Today's row in the hours list (JavaScript adds "today") */
+#hours-list li.today {
+    font-weight: 800;
+    color: var(--red-dark);
+}
+
+#hours-list li.today::after {
+    content: "Today";
+    margin-left: 8px;
+    padding: 1px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    background-color: var(--yellow);
+    color: var(--black);
+}
+
+/* Contact form: error messages under each field */
+.error-message {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--red-dark);
+}
+
+/* Field with a problem (JavaScript adds "invalid") */
+input.invalid,
+textarea.invalid {
+    border-color: var(--red);
+    background-color: #fff0f0;
+    animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Live character counter under the message box */
+.char-count {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.85rem;
+    text-align: right;
+    color: var(--gray);
+}
+
+/* Thank-you message: hidden until JavaScript adds "show" */
+.form-success {
+    display: none;
+}
+
+.form-success.show {
+    display: block;
+    padding: 14px 18px;
+    border-left: 5px solid #1e7b34;
+    border-radius: 8px;
+    background-color: #e3f6e7;
+    color: #1e7b34;
+    font-weight: 700;
+}
+
+
+/* ----------------------------------------------------------
+   3. Arcade Night Mode (dark theme)
+   JavaScript toggles the "night" class on <body>. Changing
+   the color variables here re-colors the whole site at once,
+   then a few extra rules add the neon arcade glow.
+   ---------------------------------------------------------- */
+body.night {
+    --cream: #140d1f;   /* page background: deep arcade purple */
+    --white: #221735;   /* cards */
+    --black: #f3eefc;   /* main text becomes light */
+    --gray: #cfc6e0;    /* softer light text */
+}
+
+/* Text on the red header, footer, and buttons stays white
+   (the --white variable turns dark purple at night) */
+body.night header,
+body.night footer,
+body.night nav a,
+body.night button {
+    color: #ffffff;
+}
+
+/* Keep the dark red text on the yellow hover pill */
+body.night nav a:hover,
+body.night nav a:focus-visible {
+    color: var(--red-dark);
+}
+
+/* Neon yellow headings with a soft glow */
+body.night section h2 {
+    color: var(--yellow);
+    text-shadow: 0 0 10px rgba(255, 201, 60, 0.45);
+}
+
+body.night article h3 {
+    color: #ff7a7a;
+}
+
+body.night section {
+    box-shadow: 0 0 18px rgba(214, 40, 40, 0.35);
+}
+
+body.night a {
+    color: #ff8f8f;
+}
+
+body.night .price,
+body.night section li::marker {
+    color: var(--yellow);
+}
+
+/* Keep the hero black (its normal color variable turns light at night) */
+body.night .hero {
+    background-color: #0b0612;
+    box-shadow: 0 0 24px rgba(255, 201, 60, 0.25);
+}
+
+/* Button and footer links stay white (not the pink link color) */
+body.night .hero a,
+body.night footer a {
+    color: #ffffff;
+}
+
+/* Form fields and messages */
+body.night input,
+body.night textarea {
+    border-color: #4a3d63;
+}
+
+body.night input.invalid,
+body.night textarea.invalid {
+    border-color: #ff6b6b;
+    background-color: #3a1424;
+}
+
+body.night .error-message,
+body.night #hours-list li.today {
+    color: #ff9a9a;
+}
+
+body.night .status.open,
+body.night .form-success.show {
+    background-color: #123620;
+    color: #7ee29a;
+}
+
+body.night .status.closed {
+    background-color: #3a1424;
+    color: #ff9a9a;
+}
+
+
+/* ----------------------------------------------------------
+   4. Small and medium screens
+   Stacks the header and hides the links behind the
+   "Menu" button.
+   ---------------------------------------------------------- */
+@media (max-width: 960px) {
+    header {
+        flex-wrap: wrap;
+        padding: 8px 16px;
+        gap: 10px;
+    }
+
+    header img {
+        width: 44px;
+        height: 44px;
+    }
+
+    header h1 {
+        font-size: 1.3rem;
+    }
+
+    nav {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 4px;
+        padding-bottom: 6px;
+    }
+
+    nav a,
+    #theme-toggle {
+        width: 100%;
+        padding: 10px 16px;
+        text-align: center;
+    }
+
+    /* Show the Menu button, pushed to the right side */
+    body.js #menu-toggle {
+        display: inline-block;
+        margin-left: auto;
+    }
+
+    /* Hide the links until the Menu button adds "open".
+       Only when JavaScript is running (body.js), so the
+       links never get stuck hidden. */
+    body.js nav {
+        display: none;
+    }
+
+    body.js nav.open {
+        display: block;
+    }
+
+    section {
+        padding: 22px 20px;
+    }
+}

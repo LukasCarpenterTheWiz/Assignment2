@@ -1,25 +1,52 @@
-/* Mrs. Pac's Pizza Barn - styles for all four pages */
+/* ==========================================================
+   Mrs. Pac's Pizza Barn - Main Stylesheet
+   Assignment 2: Styling Your Website with CSS
+   Assignment 3: Styles for the JavaScript features (10 and 11)
+
+   Table of contents
+   1. Color and size variables
+   2. Reset and body (general styling)
+   3. Sticky header
+   4. Navigation menu
+   5. Main content (centered with flexbox)
+   6. Sections, articles, and lists
+   7. Homepage hero
+   8. Contact page (address and form)
+   9. Footer (matches the header)
+   10. JavaScript features (buttons, open sign, form messages)
+   11. Arcade Night Mode (dark theme)
+   12. Small screens (phones)
+   ========================================================== */
 
 
-/* Main colors and sizes used around the site */
+/* ----------------------------------------------------------
+   1. Color and size variables
+   Colors are taken from the Mrs. Pac's logo so the whole
+   site matches the brand. Change a color here and it
+   updates everywhere.
+   ---------------------------------------------------------- */
 :root {
-    --red: #d62828;        
-    --red-dark: #9d0208;   
-    --yellow: #ffc93c;     
-    --cream: #fff8ec;      
-    --white: #ffffff;      
-    --black: #1b1b1b;      
-    --gray: #444444;       
+    --red: #d62828;          /* main brand red (bow and banner) */
+    --red-dark: #9d0208;     /* darker red for hovers and borders */
+    --yellow: #ffc93c;       /* cheese yellow (logo lettering) */
+    --cream: #fff8ec;        /* page background */
+    --white: #ffffff;        /* card background */
+    --black: #1b1b1b;        /* main text color */
+    --gray: #444444;         /* softer text for descriptions */
 
-    --content-width: 900px;
-    --radius: 12px;        
-    --shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    --content-width: 900px;  /* max width of the main column */
+    --radius: 12px;          /* rounded corners */
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.25);  /* shared box shadow */
 }
 
 
-/* Basic page styles */
+/* ----------------------------------------------------------
+   2. Reset and body (general styling)
+   Removes browser default spacing and sets the font,
+   line height, and background color for every page.
+   ---------------------------------------------------------- */
 * {
-    box-sizing: border-box;
+    box-sizing: border-box;  /* padding no longer adds to width */
     margin: 0;
     padding: 0;
 }
@@ -30,14 +57,16 @@ body {
     line-height: 1.6;
     color: var(--black);
     background-color: var(--cream);
+    transition: background-color 0.3s ease, color 0.3s ease;  /* smooth theme switch */
 
-    /* Helps keep the footer at the bottom on short pages */
+    /* Flexbox column so the footer stays at the bottom
+       even on pages with little content */
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
 
-/* Use the same heading font throughout the site */
+/* Headings use the fun script font, like the logo */
 h1,
 h2,
 h3 {
@@ -51,11 +80,14 @@ a {
 }
 
 
-/* Header stays at the top when the page scrolls */
+/* ----------------------------------------------------------
+   3. Sticky header
+   Stays pinned to the top of the screen while scrolling.
+   ---------------------------------------------------------- */
 header {
-    position: sticky;
+    position: sticky;  /* sticks once it reaches the top */
     top: 0;
-    z-index: 100;    
+    z-index: 100;      /* keeps the header above page content */
 
     display: flex;
     align-items: center;
@@ -66,7 +98,8 @@ header {
     color: var(--white);
     box-shadow: var(--shadow);
 
-    /* Checkered border to match the restaurant logo */
+    /* Red and white checkered stripe along the bottom edge,
+       like the ring around the logo */
     border-bottom: 8px solid transparent;
     border-image: repeating-linear-gradient(
         90deg,
@@ -75,13 +108,13 @@ header {
     ) 8;
 }
 
-/* Header logo */
+/* Small logo in the header */
 header img {
     width: 64px;
     height: 64px;
 }
 
-/* Restaurant name */
+/* Site name in the header */
 header h1 {
     font-size: 1.9rem;
     color: var(--yellow);
@@ -89,16 +122,19 @@ header h1 {
 }
 
 
-/* Navigation links */
+/* ----------------------------------------------------------
+   4. Navigation menu
+   Links in a row, with a hover effect.
+   ---------------------------------------------------------- */
 nav {
-    margin-left: auto;
+    margin-left: auto;  /* pushes the menu to the right side */
 }
 
 nav ul {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    list-style: none;
+    list-style: none;   /* removes the bullet points */
 }
 
 nav a {
@@ -110,13 +146,13 @@ nav a {
     font-weight: 800;
     text-decoration: none;
 
-
+    /* Smooth animation for the hover effect */
     transition: background-color 0.2s ease,
                 color 0.2s ease,
                 transform 0.2s ease;
 }
 
-/* Change the link color when hovered or focused */
+/* Hover effect: yellow pill that lifts up slightly */
 nav a:hover,
 nav a:focus-visible {
     background-color: var(--yellow);
@@ -124,27 +160,32 @@ nav a:focus-visible {
     transform: translateY(-2px);
 }
 
-/* Highlight the current page */
+/* Highlights the page you are currently on */
 nav a[aria-current="page"] {
     background-color: var(--red-dark);
     box-shadow: inset 0 0 0 2px var(--yellow);
 }
 
 
-/* Center the main content with Flexbox */
+/* ----------------------------------------------------------
+   5. Main content (centered with flexbox)
+   ---------------------------------------------------------- */
 main {
-    flex: 1;
+    flex: 1;  /* fills empty space so the footer stays at the bottom */
 
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    flex-direction: column;  /* stack sections top to bottom */
+    align-items: center;     /* center them left to right */
     gap: 28px;
 
     padding: 40px 20px;
 }
 
 
-/* Main sections and their content */
+/* ----------------------------------------------------------
+   6. Sections, articles, and lists
+   Each section becomes a white card.
+   ---------------------------------------------------------- */
 section {
     width: 100%;
     max-width: var(--content-width);
@@ -167,7 +208,7 @@ section p {
     margin-bottom: 12px;
 }
 
-/* Images placed directly inside a section */
+/* Big photos placed directly in a section (team photo) */
 section > img {
     display: block;
     width: 100%;
@@ -177,20 +218,21 @@ section > img {
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
 }
 
-/* Make prices stand out */
+/* Prices on menu items and specials */
 .price {
     font-weight: 800;
     color: var(--red);
 }
 
-/* Arrange article cards in rows that wrap on smaller screens */
+/* Articles (menu items, specials, team members) sit in a
+   flexbox grid that wraps onto new lines */
 section:has(article) {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
 }
 
-/* Keep the section heading and intro above the cards */
+/* Heading and intro text take the full row */
 section:has(article) > h2,
 section:has(article) > p {
     flex-basis: 100%;
@@ -198,7 +240,7 @@ section:has(article) > p {
 }
 
 article {
-    flex: 1 1 240px;
+    flex: 1 1 240px;  /* grow, shrink, start at 240px wide */
     padding: 18px 20px;
 
     background-color: var(--cream);
@@ -211,7 +253,8 @@ article:hover {
     transform: translateY(-3px);
 }
 
-/* Keep menu photos the same shape */
+/* Food photos at the top of menu cards. Each one is cropped
+   to the same 3:2 shape so the cards line up neatly. */
 article img {
     display: block;
     width: 100%;
@@ -236,7 +279,7 @@ article p:last-child {
     margin-bottom: 0;
 }
 
-/* Lists */
+/* Bullet lists inside sections */
 section ul {
     padding-left: 24px;
 }
@@ -250,7 +293,10 @@ section li::marker {
 }
 
 
-/* Homepage banner */
+/* ----------------------------------------------------------
+   7. Homepage hero
+   The big logo and slogan at the top of index.html.
+   ---------------------------------------------------------- */
 .hero {
     display: flex;
     flex-direction: column;
@@ -280,7 +326,7 @@ section li::marker {
     color: #d6d6d6;
 }
 
-/* Menu link styled like a button */
+/* "See the Menu" button */
 .hero a {
     display: inline-block;
     margin-top: 6px;
@@ -301,9 +347,11 @@ section li::marker {
 }
 
 
-/* Contact page address and form */
+/* ----------------------------------------------------------
+   8. Contact page (address and form)
+   ---------------------------------------------------------- */
 address {
-    font-style: normal;
+    font-style: normal;  /* browsers make addresses italic by default */
     font-weight: 700;
     padding: 12px 16px;
     background-color: var(--cream);
@@ -325,13 +373,14 @@ input,
 textarea {
     width: 100%;
     padding: 10px 12px;
-    font: inherit;
+    font: inherit;  /* use the site font instead of the browser font */
+    color: inherit; /* use the page text color (matters in night mode) */
     border: 2px solid #ddd;
     border-radius: 8px;
     background-color: var(--cream);
 }
 
-/* Show which form field is selected */
+/* Red outline when you click into a field */
 input:focus,
 textarea:focus {
     outline: none;
@@ -355,7 +404,10 @@ button:hover {
 }
 
 
-/* Footer uses the same colors as the header */
+/* ----------------------------------------------------------
+   9. Footer (matches the header)
+   Same red, same checkered stripe, same shadow.
+   ---------------------------------------------------------- */
 footer {
     padding: 24px 32px;
     text-align: center;
@@ -364,7 +416,7 @@ footer {
     color: var(--white);
     box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.25);
 
-    /* Matching checkered border */
+    /* Checkered stripe on the top edge this time */
     border-top: 8px solid transparent;
     border-image: repeating-linear-gradient(
         90deg,
@@ -382,7 +434,7 @@ footer p {
     margin-bottom: 4px;
 }
 
-/* Footer links */
+/* Phone number and social media links */
 footer a {
     color: var(--white);
     font-weight: 700;
@@ -397,12 +449,239 @@ footer a:hover {
 }
 
 
-/* Adjust the layout for phones and smaller screens */
-@media (max-width: 760px) {
+/* ----------------------------------------------------------
+   10. JavaScript features
+   Styles for the classes that script.js adds and removes.
+   ---------------------------------------------------------- */
+
+/* Header buttons: "Night Mode" and the mobile "Menu" button.
+   Dark red with a yellow outline so they stand out on the
+   red header without looking like the nav links. */
+#theme-toggle,
+#menu-toggle {
+    padding: 7px 16px;
+    font-size: 0.95rem;
+    background-color: var(--red-dark);
+    box-shadow: inset 0 0 0 2px var(--yellow);
+    white-space: nowrap;
+}
+
+#theme-toggle:hover,
+#menu-toggle:hover {
+    background-color: var(--yellow);
+    color: var(--red-dark);
+}
+
+/* The Menu button is hidden on big screens (see section 12) */
+#menu-toggle {
+    display: none;
+}
+
+/* Live "Open now / Closed" sign on the Home page.
+   JavaScript adds either the "open" or "closed" class. */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+}
+
+.status.open {
+    background-color: #e3f6e7;
+    color: #1e7b34;
+}
+
+.status.closed {
+    background-color: #fde8e8;
+    color: var(--red-dark);
+}
+
+/* Colored dot in front of the sign */
+.status::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* The dot pulses while the restaurant is open */
+.status.open::before {
+    animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(30, 123, 52, 0.5); }
+    50%      { box-shadow: 0 0 0 6px rgba(30, 123, 52, 0); }
+}
+
+/* Today's row in the hours list (JavaScript adds "today") */
+#hours-list li.today {
+    font-weight: 800;
+    color: var(--red-dark);
+}
+
+#hours-list li.today::after {
+    content: "Today";
+    margin-left: 8px;
+    padding: 1px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    background-color: var(--yellow);
+    color: var(--black);
+}
+
+/* Contact form: error messages under each field */
+.error-message {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--red-dark);
+}
+
+/* Field with a problem (JavaScript adds "invalid") */
+input.invalid,
+textarea.invalid {
+    border-color: var(--red);
+    background-color: #fff0f0;
+    animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Live character counter under the message box */
+.char-count {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.85rem;
+    text-align: right;
+    color: var(--gray);
+}
+
+/* Thank-you message: hidden until JavaScript adds "show" */
+.form-success {
+    display: none;
+}
+
+.form-success.show {
+    display: block;
+    padding: 14px 18px;
+    border-left: 5px solid #1e7b34;
+    border-radius: 8px;
+    background-color: #e3f6e7;
+    color: #1e7b34;
+    font-weight: 700;
+}
+
+
+/* ----------------------------------------------------------
+   11. Arcade Night Mode (dark theme)
+   JavaScript toggles the "night" class on <body>. Changing
+   the color variables here re-colors the whole site at once,
+   then a few extra rules add the neon arcade glow.
+   ---------------------------------------------------------- */
+body.night {
+    --cream: #140d1f;   /* page background: deep arcade purple */
+    --white: #221735;   /* cards */
+    --black: #f3eefc;   /* main text becomes light */
+    --gray: #cfc6e0;    /* softer light text */
+}
+
+/* Text on the red header, footer, and buttons stays white
+   (the --white variable turns dark purple at night) */
+body.night header,
+body.night footer,
+body.night nav a,
+body.night button {
+    color: #ffffff;
+}
+
+/* Keep the dark red text on the yellow hover pill */
+body.night nav a:hover,
+body.night nav a:focus-visible {
+    color: var(--red-dark);
+}
+
+/* Neon yellow headings with a soft glow */
+body.night section h2 {
+    color: var(--yellow);
+    text-shadow: 0 0 10px rgba(255, 201, 60, 0.45);
+}
+
+body.night article h3 {
+    color: #ff7a7a;
+}
+
+body.night section {
+    box-shadow: 0 0 18px rgba(214, 40, 40, 0.35);
+}
+
+body.night a {
+    color: #ff8f8f;
+}
+
+body.night .price,
+body.night section li::marker {
+    color: var(--yellow);
+}
+
+/* Keep the hero black (its normal color variable turns light at night) */
+body.night .hero {
+    background-color: #0b0612;
+    box-shadow: 0 0 24px rgba(255, 201, 60, 0.25);
+}
+
+/* Button and footer links stay white (not the pink link color) */
+body.night .hero a,
+body.night footer a {
+    color: #ffffff;
+}
+
+/* Form fields and messages */
+body.night input,
+body.night textarea {
+    border-color: #4a3d63;
+}
+
+body.night input.invalid,
+body.night textarea.invalid {
+    border-color: #ff6b6b;
+    background-color: #3a1424;
+}
+
+body.night .error-message,
+body.night #hours-list li.today {
+    color: #ff9a9a;
+}
+
+body.night .status.open,
+body.night .form-success.show {
+    background-color: #123620;
+    color: #7ee29a;
+}
+
+body.night .status.closed {
+    background-color: #3a1424;
+    color: #ff9a9a;
+}
+
+
+/* ----------------------------------------------------------
+   12. Small screens (phones)
+   Stacks the header and hides the links behind the
+   "Menu" button.
+   ---------------------------------------------------------- */
+@media (max-width: 960px) {
     header {
         flex-wrap: wrap;
-        justify-content: center;
         padding: 8px 16px;
+        gap: 10px;
     }
 
     header img {
@@ -411,7 +690,7 @@ footer a:hover {
     }
 
     header h1 {
-        font-size: 1.5rem;
+        font-size: 1.3rem;
     }
 
     nav {
@@ -420,13 +699,33 @@ footer a:hover {
     }
 
     nav ul {
-        justify-content: center;
+        flex-direction: column;
         gap: 4px;
+        padding-bottom: 6px;
     }
 
-    nav a {
-        padding: 6px 12px;
-        font-size: 0.95rem;
+    nav a,
+    #theme-toggle {
+        width: 100%;
+        padding: 10px 16px;
+        text-align: center;
+    }
+
+    /* Show the Menu button, pushed to the right side */
+    body.js #menu-toggle {
+        display: inline-block;
+        margin-left: auto;
+    }
+
+    /* Hide the links until the Menu button adds "open".
+       Only when JavaScript is running (body.js), so the
+       links never get stuck hidden. */
+    body.js nav {
+        display: none;
+    }
+
+    body.js nav.open {
+        display: block;
     }
 
     section {

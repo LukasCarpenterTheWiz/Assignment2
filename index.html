@@ -6,13 +6,19 @@
     <meta name="description" content="Mrs. Pac's Pizza Barn - fresh, hand-tossed pizza made with love.">
     <title>Mrs. Pac's Pizza Barn | Home</title>
 
-    <!-- Fonts used on the site -->
+    <!-- Google Fonts: Lobster for headings, Nunito for body text -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 
-    <!-- CSS file -->
+    <!-- Site stylesheet -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- CSS for the JavaScript features -->
+    <link rel="stylesheet" href="features.css">
+
+    <!-- Site JavaScript (defer = run after the page has loaded) -->
+    <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -20,12 +26,16 @@
         <img src="images/logo.png" alt="Mrs. Pac's Pizza Barn logo" width="64" height="64">
         <h1>Mrs. Pac's Pizza Barn</h1>
 
-        <nav>
+        <!-- Mobile menu button (only shows on small screens) -->
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">☰ Menu</button>
+
+        <nav id="site-nav">
             <ul>
                 <li><a href="index.html" aria-current="page">Home</a></li>
                 <li><a href="menu.html">Menu</a></li>
                 <li><a href="about.html">About Us</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li><button type="button" id="theme-toggle" aria-pressed="false">🌙 Night Mode</button></li>
             </ul>
         </nav>
     </header>
@@ -77,18 +87,27 @@
 
         <section>
             <h2>Hours</h2>
+
+            <!-- Live open/closed sign. JavaScript fills in the text
+                 and shows it, based on the visitor's current time. -->
+            <p id="open-status" class="status" aria-live="polite" hidden></p>
+
             <p>Open seven days a week. The kitchen takes its last order 15 minutes before closing.</p>
-            <ul>
-                <li>Monday to Thursday: 11:00 AM - 9:00 PM</li>
-                <li>Friday and Saturday: 11:00 AM - 11:00 PM</li>
-                <li>Sunday: 12:00 PM - 8:00 PM</li>
+
+            <!-- data-days lists which days each row covers
+                 (0 = Sunday ... 6 = Saturday) so JavaScript can
+                 highlight today's row -->
+            <ul id="hours-list">
+                <li data-days="1,2,3,4">Monday to Thursday: 11:00 AM - 9:00 PM</li>
+                <li data-days="5,6">Friday and Saturday: 11:00 AM - 11:00 PM</li>
+                <li data-days="0">Sunday: 12:00 PM - 8:00 PM</li>
             </ul>
         </section>
 
     </main>
 
     <footer>
-        <p>&copy; 2026 Mrs. Pac's Pizza Barn. All rights reserved.</p>
+        <p>&copy; <span id="year">2026</span> Mrs. Pac's Pizza Barn. All rights reserved.</p>
         <p>1980 Arcade Lane, Springfield, OH 45502 &middot; <a href="tel:+15555555555">(555) 555-5555</a></p>
         <p><a href="#">Facebook</a> &middot; <a href="#">Instagram</a> &middot; <a href="#">TikTok</a></p>
     </footer>
